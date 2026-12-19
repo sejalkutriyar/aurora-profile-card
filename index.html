@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sejal Kumari · Software Developer</title>
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sejal-theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch {}
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --paper: #fff;
+      --bg: #f2f3fc;
+      --ink: #122b45;
+      --muted: #506378;
+      --line: #dce2e7;
+      --accent: #5144ae;
+      --chip: #f1f1fc;
+      --dot: #24395613;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #121932;
+      --bg: #090e21;
+      --ink: #eff6ff;
+      --muted: #b9cbe0;
+      --line: #30435a;
+      --accent: #a8d2ff;
+      --chip: #232c50;
+      --dot: #ffffff10;
+    }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 28px 15px;
+      background:
+        radial-gradient(var(--dot) 1px, transparent 1px) center/19px 19px,
+        var(--bg);
+      font:
+        16px/1.55 "Segoe UI",
+        sans-serif;
+      color: var(--ink);
+    }
+    article,
+    dialog {
+      width: min(100%, 500px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow:
+        0 20px 55px #11294718,
+        0 3px 9px #11294709;
+      color: inherit;
+    }
+    header {
+      position: relative;
+    }
+    .land {
+      display: block;
+      width: 100%;
+    }
+    .night,
+    [data-theme="dark"] .day {
+      display: none;
+    }
+    [data-theme="dark"] .night {
+      display: block;
+    }
+
+    header {
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 85% 110%, #ffe7b7, transparent 47%),
+        radial-gradient(ellipse at 4% 0%, #91e7ff, transparent 58%),
+        linear-gradient(125deg, #7ca8ff, #b6a8ff 45%, #ffc3d2 85%);
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 10% 100%, #136ada, transparent 55%),
+        radial-gradient(ellipse at 95% 80%, #823cdf, transparent 65%),
+        linear-gradient(135deg, #081439, #182064 60%, #160d3c);
+      opacity: 0;
+    }
+    [data-theme="dark"] header::before {
+      opacity: 1;
+    }
+    .land {
+      position: relative;
+      pointer-events: none;
+    }
+    .silk {
+      mix-blend-mode: overlay;
+    }
+    #dust {
+      transform: translate(var(--dx, 0px), var(--dy, 0px));
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      header::before {
+        transition: opacity 0.55s;
+      }
+      #dust {
+        transition: transform 0.45s ease-out;
+      }
+      .silk {
+        animation: drift 11s ease-in-out infinite alternate;
+        transform-origin: center;
+      }
+      @keyframes drift {
+        from {
+          transform: scale(1.05);
+        }
+        to {
+          transform: translateY(-6px) scale(1.12);
+        }
+      }
+    }
+    button,
+    a {
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      border-radius: 12px;
+      padding: 0;
+      transition:
+        transform 0.2s,
+        background 0.25s;
+    }
+    button:hover,
+    a:hover {
+      transform: translateY(-2px);
+      background: var(--chip);
+    }
+    :focus-visible {
+      outline: 3px solid #e28a21;
+      outline-offset: 3px;
+    }
+    .icon {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .round {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 44px;
+      border-radius: 50%;
+      background: var(--paper);
+      box-shadow: 0 2px 8px #10234218;
+    }
+    section {
+      padding: 0 clamp(20px, 6vw, 36px) 22px;
+    }
+    .identity {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-top: -46px;
+      position: relative;
+    }
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 94px;
+      height: 94px;
+      border: 5px solid var(--paper);
+      border-radius: 50%;
+      background: linear-gradient(140deg, #5856ad, #161c46);
+      color: #fff8e5;
+      font: italic 37px Georgia;
+      letter-spacing: -3px;
+      padding-right: 5px;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+    .status:before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: #20976b;
+      box-shadow: 0 0 0 4px #2598691a;
+      border-radius: 50%;
+    }
+    h1,
+    h2 {
+      font: normal clamp(37px, 9vw, 48px)/1.1 Georgia;
+      letter-spacing: -0.045em;
+      margin: 17px 0 4px;
+    }
+    .role {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 18px;
+    }
+    p {
+      color: var(--muted);
+      margin: 13px 0 20px;
+    }
+    ul {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 26px;
+    }
+    li {
+      background: var(--chip);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .primary {
+      width: 100%;
+      background: var(--ink);
+      color: var(--paper);
+      min-height: 52px;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+    .primary:hover {
+      background: var(--accent);
+    }
+    footer {
+      display: flex;
+      margin-top: 16px;
+      align-items: center;
+    }
+    footer a {
+      flex: 1;
+      font-size: 15px;
+    }
+    footer:before {
+      content: "";
+      height: 21px;
+      width: 1px;
+      background: var(--line);
+      order: 1;
+    }
+    footer a:last-child {
+      order: 2;
+    }
+    dialog {
+      width: min(450px, 92%);
+      padding: 32px;
+      overflow: auto;
+    }
+    dialog::backdrop {
+      background: #03112599;
+      backdrop-filter: blur(5px);
+    }
+    h2 {
+      font-size: 34px;
+      margin: 22px 0 12px;
+    }
+    small {
+      color: var(--accent);
+      font-weight: bold;
+      letter-spacing: 0.14em;
+    }
+    @media (max-width: 450px) {
+      li {
+        padding: 6px 7px;
+        font-size: 12px;
+        gap: 4px;
+      }
+      ul {
+        gap: 5px;
+      }
+      .avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 31px;
+      }
+      .identity {
+        margin-top: -38px;
+      }
+      .round {
+        top: 10px;
+        right: 10px;
+      }
+      body {
+        padding: 16px 10px;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body,
+      article,
+      stop {
+        transition:
+          background-color 0.35s,
+          color 0.35s,
+          stop-color 0.5s,
+          filter 0.5s;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+      button:hover,
+      a:hover {
+        transform: none;
+      }
+    }
+
+    main {
+      width: min(100%, 500px);
+      min-width: 0;
+    }
+    body {
+      grid-template-columns: minmax(0, 1fr);
+      font-size: 1rem;
+      overflow-wrap: anywhere;
+    }
+    article {
+      width: 100%;
+    }
+    .status {
+      font-size: 0.84rem;
+    }
+    .avatar {
+      flex-shrink: 0;
+    }
+    p {
+      text-wrap: pretty;
+    }
+    .role {
+      font-size: 1.125rem;
+    }
+    li {
+      font-size: clamp(0.8rem, 3.5vw, 0.9rem);
+    }
+    footer a {
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .primary {
+      padding: 10px 16px;
+      text-align: left;
+    }
+    .icon {
+      flex-shrink: 0;
+    }
+    .round {
+      z-index: 1;
+    }
+    dialog {
+      max-height: 92dvh;
+      padding: clamp(18px, 5vw, 30px);
+      overscroll-behavior: contain;
+    }
+    dialog small {
+      display: block;
+      padding-right: 48px;
+      margin-top: 4px;
+      font-size: 0.75rem;
+    }
+    dialog h2 {
+      font-size: clamp(1.8rem, 7vw, 2.25rem);
+    }
+    html:has(dialog[open]) {
+      overflow: hidden;
+    }
+    .demo {
+      background: var(--chip);
+      padding: 16px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    .demo p {
+      margin: 6px 0 12px;
+      font-size: 0.93rem;
+    }
+    #simulate {
+      background: var(--paper);
+      width: 100%;
+      color: var(--accent);
+      border: 1px solid var(--line);
+    }
+    #simulate[aria-disabled] {
+      cursor: wait;
+    }
+    #result {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    #result:empty {
+      display: none;
+    }
+    @media (max-width: 360px) {
+      section {
+        padding: 0 14px 12px;
+      }
+      li {
+        padding: 6px;
+        font-size: 0.75rem;
+      }
+      li .icon {
+        width: 17px;
+      }
+      footer {
+        margin-top: 10px;
+      }
+      .identity {
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        margin-top: 10px;
+      }
+      ul {
+        margin-bottom: 18px;
+      }
+    }
+    @media (min-width: 650px) and (max-height: 540px) and (orientation: landscape) {
+      body {
+        padding: 12px;
+      }
+      main {
+        width: min(100%, 820px);
+      }
+      article {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(410px, 58%);
+      }
+      header {
+        overflow: hidden;
+      }
+      .land {
+        position: absolute;
+        height: 100%;
+        width: auto;
+        max-width: none;
+        left: 50%;
+        transform: translateX(-66%);
+      }
+      section {
+        padding: 18px 24px 10px;
+        position: relative;
+      }
+      .identity {
+        margin: 0;
+        justify-content: end;
+      }
+      .avatar {
+        position: absolute;
+        right: calc(100% + 46px);
+        top: 0;
+      }
+      #theme {
+        top: auto;
+        bottom: 16px;
+      }
+      h1 {
+        font-size: 36px;
+        margin: -3px 0 0;
+      }
+      section p {
+        margin: 8px 0 12px;
+        font-size: 0.95rem;
+      }
+      ul {
+        margin-bottom: 14px;
+      }
+      li {
+        padding: 6px 9px;
+      }
+      footer {
+        margin-top: 6px;
+      }
+      .primary {
+        min-height: 46px;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog[open] {
+        animation: reveal 0.2s ease-out;
+      }
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+    }
+  </style>
+  <main>
+    <article aria-labelledby="name">
+      <header>
+        <svg class="land" viewBox="0 0 500 168" aria-hidden="true">
+          <defs>
+            <linearGradient id="glow" x1="0" x2="1" y1="0" y2=".25">
+              <stop stop-color="#37fcff" />
+              <stop offset=".32" stop-color="#fff" />
+              <stop offset=".58" stop-color="#8656ff" />
+              <stop offset=".83" stop-color="#fff" />
+              <stop offset="1" stop-color="#ffc278" />
+            </linearGradient>
+            <filter id="soft" x="-30%" y="-80%" width="160%" height="260%">
+              <feGaussianBlur stdDeviation="11" />
+            </filter>
+            <path
+              id="ribbon"
+              d="M-60 126 C115 -42 128 241 323 85 S502 35 575 2"
+            />
+            <path
+              id="spark"
+              d="M0 -6Q.6 -.6 5 0Q.6 .6 0 6Q-.6 .6 -5 0Q-.6 -.6 0 -6"
+            />
+          </defs>
+          <g class="silk" fill="none" stroke="url(#glow)">
+            <use href="#ribbon" stroke-width="44" filter="url(#soft)" />
+            <path
+              d="M-50 185Q80 172 210 77T570 130"
+              stroke-width="35"
+              filter="url(#soft)"
+              opacity=".85"
+            />
+            <g id="threads"></g>
+          </g>
+          <g id="dust" fill="white"></g>
+        </svg>
+        <button class="round" id="theme">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="day" d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z" />
+            <g class="night">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+              />
+            </g>
+          </svg>
+        </button>
+      </header>
+      <section>
+        <div class="identity">
+          <div class="avatar" aria-hidden="true">SK</div>
+          <span class="status">Open to work</span>
+        </div>
+        <h1 id="name">Sejal Kumari</h1>
+        <div class="role">Software Developer</div>
+        <p>
+          I build web apps that help people discover what they love. In my Movie
+          Discovery app, I use caching and retries to keep browsing smooth on
+          slow connections.
+        </p>
+        <ul aria-label="Technical skills">
+          <li>
+            <svg
+              class="icon"
+              viewBox="-12 -12 24 24"
+              style="color: var(--accent); stroke-width: 1.4"
+              aria-hidden="true"
+            >
+              <ellipse id="orbit" rx="11" ry="4" />
+              <use href="#orbit" transform="rotate(60)" />
+              <use href="#orbit" transform="rotate(120)" />
+              <circle r="1.6" fill="currentColor" /></svg
+            >React
+          </li>
+          <li>
+            <svg
+              class="icon"
+              style="color: #45965e"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M12 1 22 7V17L12 23 2 17V7ZM8 16V8l8 8V8" /></svg
+            >Node.js
+          </li>
+          <li>
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              style="color: var(--accent)"
+              aria-hidden="true"
+            >
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0" /></svg
+            >PostgreSQL
+          </li>
+        </ul>
+        <button class="primary" id="show" aria-haspopup="dialog">
+          Explore my project
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h18m-7-7 7 7-7 7" />
+          </svg>
+        </button>
+        <footer>
+          <a
+            href="https://github.com/sejalkutriyar"
+            target="_blank"
+            rel="noopener"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.2-3-.1-.3-.5-1.5.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0C17 5.1 18 5.4 18 5.4c.6 1.5.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.5.4.8 1.1.8 2.1v2.9c0 .3.2.6.8.5A11 11 0 0 0 12 1"
+              /></svg
+            >GitHub ↗</a
+          >
+          <a
+            href="https://linkedin.com/in/sejalkutriyar"
+            target="_blank"
+            rel="noopener"
+            ><b
+              style="
+                background: var(--ink);
+                color: var(--paper);
+                border-radius: 3px;
+                width: 18px;
+                line-height: 18px;
+                text-align: center;
+                font-family: Arial;
+              "
+              >in</b
+            >LinkedIn ↗</a
+          >
+        </footer>
+      </section>
+    </article>
+  </main>
+  <dialog aria-labelledby="projectTitle" id="project">
+    <button class="round" aria-label="Close project" id="dismiss" autofocus>
+      ✕
+    </button>
+    <small>FEATURED PROJECT</small>
+    <h2 id="projectTitle">Movie Discovery</h2>
+    <p>
+      My app uses the TMDB API to help people find movies. It retries temporary
+      failures and caches results to avoid repeat requests.
+    </p>
+    <div class="demo">
+      <strong>Try a simulated movie search</strong>
+      <p>
+        Search for “Interstellar” twice to see how retry and caching work. This
+        demo runs offline.
+      </p>
+      <button id="simulate">Search for Interstellar</button>
+      <output id="result" aria-live="polite"></output>
+    </div>
+    <a
+      class="primary"
+      href="https://github.com/sejalkutriyar/Movie-Discovery-App"
+      target="_blank"
+      rel="noopener"
+      >View code on GitHub <span>↗</span></a
+    >
+  </dialog>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector("#theme");
+    function labelTheme() {
+      const label =
+        root.dataset.theme === "dark"
+          ? "Switch to light mode"
+          : "Switch to dark mode";
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
+    }
+    labelTheme();
+    toggle.onclick = () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      labelTheme();
+      try {
+        localStorage.setItem("sejal-theme", root.dataset.theme);
+      } catch {
+        /* Storage may be blocked. */
+      }
+    };
+    const modal = document.querySelector("#project");
+    document.querySelector("#show").onclick = () => {
+      modal.showModal();
+      modal.scrollTop = 0;
+    };
+    document.querySelector("#dismiss").onclick = () => modal.close();
+
+    modal.addEventListener("click", (event) => {
+      if (event.target !== modal) return;
+      const box = modal.getBoundingClientRect();
+      if (
+        event.clientX < box.left ||
+        event.clientX > box.right ||
+        event.clientY < box.top ||
+        event.clientY > box.bottom
+      )
+        modal.close();
+    });
+
+    // Offline illustration of the two request paths. No TMDB credentials needed.
+    const search = document.querySelector("#simulate");
+    const result = document.querySelector("#result");
+    let cachedMovie = null;
+    let timer;
+    search.onclick = () => {
+      if (search.hasAttribute("aria-disabled")) return;
+      if (cachedMovie) {
+        result.textContent =
+          cachedMovie + " · Loaded from cache. No new request.";
+        search.textContent = "Restart demo";
+        cachedMovie = null;
+        return;
+      }
+      search.setAttribute("aria-disabled", "true");
+      search.textContent = "Retrying…";
+      result.textContent = "First request timed out. Trying again…";
+      timer = setTimeout(() => {
+        cachedMovie = "Interstellar (2014)";
+        result.textContent =
+          cachedMovie + " · Retry succeeded. Result saved in cache.";
+        search.textContent = "Search again";
+        search.removeAttribute("aria-disabled");
+      }, 1200);
+    };
+    modal.addEventListener("close", () => {
+      clearTimeout(timer);
+      cachedMovie = null;
+      result.textContent = "";
+      search.removeAttribute("aria-disabled");
+      search.textContent = "Search for Interstellar";
+      modal.scrollTop = 0;
+    });
+
+    // Build the decorative SVG once. Pointer movement only updates its transform.
+    function draw(group, tag, attrs) {
+      const element = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        tag,
+      );
+      for (const key in attrs) element.setAttribute(key, attrs[key]);
+      document.getElementById(group).append(element);
+    }
+
+    for (let i = 0; i < 16; i++) {
+      draw("threads", "path", {
+        d:
+          "M-40 " +
+          (135 + i * 5) +
+          " C110 " +
+          (-42 + i * 8) +
+          " 153 " +
+          (242 - i * 5) +
+          " 320 " +
+          (88 - i * 3) +
+          " S480 " +
+          (30 + i * 7) +
+          " 560 0",
+        opacity: 0.64 - i * 0.032,
+        "stroke-width": 0.85,
+      });
+    }
+    for (let i = 1; i <= 68; i++) {
+      const x = (i * 137 + i * i * 3) % 500,
+        y = (i * i * 13 + i * 7) % 167;
+      if (i % 11 === 0)
+        draw("dust", "use", {
+          href: "#spark",
+          transform:
+            "translate(" +
+            x +
+            " " +
+            y +
+            ") scale(" +
+            (0.55 + (i % 4) * 0.18) +
+            ")",
+        });
+      else
+        draw("dust", "circle", {
+          cx: x,
+          cy: y,
+          r: 0.45 + (i % 5) * 0.28,
+          opacity: 0.5 + (i % 4) * 0.15,
+        });
+    }
+    const banner = document.querySelector("header");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    banner.addEventListener("pointermove", (event) => {
+      if (motion.matches || event.pointerType === "touch") return;
+      const box = banner.getBoundingClientRect();
+      banner.style.setProperty(
+        "--dx",
+        ((event.clientX - box.left) / box.width - 0.5) * 25 + "px",
+      );
+      banner.style.setProperty(
+        "--dy",
+        ((event.clientY - box.top) / box.height - 0.5) * 16 + "px",
+      );
+    });
+    banner.addEventListener("pointerleave", () => {
+      banner.style.removeProperty("--dx");
+      banner.style.removeProperty("--dy");
+    });
+  </script>
+</html>
